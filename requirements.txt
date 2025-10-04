@@ -1,0 +1,31 @@
+# Core dependencies
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Emotion detection
+deepface>=0.0.79
+tf-keras>=2.16.0
+tensorflow>=2.16.0
+
+# Web interface (optional)
+streamlit>=1.28.0
+
+# Video generation (add your specific model requirements)
+# Uncomment the ones you need based on your GPU model:
+
+# For Stable Diffusion Video:
+# diffusers>=0.24.0
+# transformers>=4.35.0
+# torch>=2.1.0
+# torchvision>=0.16.0
+# accelerate>=0.25.0
+
+# For ModelScope:
+# modelscope>=1.9.0
+
+# For Hugging Face models:
+# huggingface-hub>=0.19.0
+
+# Additional utilities
+python-dotenv>=1.0.0
+tqdm>=4.66.0
