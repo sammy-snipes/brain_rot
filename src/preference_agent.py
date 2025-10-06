@@ -117,9 +117,21 @@ class PreferenceAgent:
 
     def save(self):
         """Save preferences to disk"""
+        # Convert numpy types to Python native types for JSON serialization
+        def convert_to_native(obj):
+            """Recursively convert numpy types to Python native types"""
+            if isinstance(obj, dict):
+                return {k: convert_to_native(v) for k, v in obj.items()}
+            elif isinstance(obj, list):
+                return [convert_to_native(item) for item in obj]
+            elif hasattr(obj, 'item'):  # numpy scalar
+                return obj.item()
+            else:
+                return float(obj) if isinstance(obj, (int, float)) else obj
+
         data = {
-            "tag_stats": dict(self.tag_stats),
-            "generation_history": self.generation_history
+            "tag_stats": convert_to_native(dict(self.tag_stats)),
+            "generation_history": convert_to_native(self.generation_history)
         }
 
         with open(self.save_path, 'w') as f:

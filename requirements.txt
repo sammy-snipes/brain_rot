@@ -9,6 +9,7 @@ tensorflow>=2.16.0,<2.20.0
 
 # Web interface (optional)
 streamlit>=1.28.0
+streamlit-webrtc>=0.47.0
 
 # Video generation (add your specific model requirements)
 # Uncomment the ones you need based on your GPU model:
