@@ -7,7 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 import re
-from config import SSH_SETTINGS
+from src.config import SSH_SETTINGS
 
 
 class VideoGenerator:

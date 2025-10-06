@@ -3,6 +3,14 @@ Streamlit Web Interface for AI Sports Video Generator
 Run with: streamlit run streamlit_app.py
 """
 
+import os
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'  # Suppress TensorFlow warnings
+os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'  # Disable oneDNN
+
+# Import TensorFlow BEFORE streamlit/pyarrow to avoid mutex lock conflict on macOS ARM
+import tensorflow as tf
+del tf
+
 import streamlit as st
 import time
 from pathlib import Path
@@ -11,7 +19,7 @@ from src.preference_agent import PreferenceAgent
 from src.prompt_generator import PromptGenerator
 from src.video_generator import VideoGenerator
 
-# Page config MUST be first
+# Page config MUST be first (after imports)
 st.set_page_config(
     page_title="AI Sports Video Generator",
     page_icon="🏀",

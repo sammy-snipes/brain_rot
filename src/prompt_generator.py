@@ -3,7 +3,7 @@ Prompt Generator - Creates video generation prompts based on learned preferences
 """
 
 import random
-from config import SPORTS_TAGS, BASE_PROMPTS, LEARNING_SETTINGS
+from src.config import SPORTS_TAGS, BASE_PROMPTS, LEARNING_SETTINGS
 
 
 class PromptGenerator:

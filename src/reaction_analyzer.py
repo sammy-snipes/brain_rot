@@ -8,7 +8,7 @@ from collections import defaultdict
 from deepface import DeepFace
 import threading
 import queue
-from config import REACTION_SETTINGS, REWARD_MAP
+from src.config import REACTION_SETTINGS, REWARD_MAP
 
 
 class ReactionAnalyzer:

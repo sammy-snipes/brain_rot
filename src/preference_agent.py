@@ -6,7 +6,7 @@ import json
 import random
 from collections import defaultdict
 from pathlib import Path
-from config import LEARNING_SETTINGS
+from src.config import LEARNING_SETTINGS
 
 
 class PreferenceAgent:
